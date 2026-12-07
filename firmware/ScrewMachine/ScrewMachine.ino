@@ -12,6 +12,15 @@
 #define BRUSHED_PWM_PIN 6
 #define GREEN_PIN 19
 #define RED_PIN 20
+#define KILL_SWITCH 14
+#define RELAY_PIN 22
+
+// kill switch variables
+bool shuttingDown = false;
+unsigned long killHighSince = 0;
+
+// startup variables
+unsigned long lastReadyRequest = 0;
 
 // sensor variables
 volatile bool limitTriggered = false;
@@ -39,6 +48,7 @@ int color_pin;
 // states
 enum State {
   HOMING,
+  STARTUP,
   IDLE,
   LOWER,
   VISION,
@@ -80,6 +90,11 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   // loadcell pin
   loadCell.begin(DT_PIN, SCK_PIN);
+  // kill pin
+  pinMode(KILL_SWITCH, INPUT_PULLUP);
+  // relay
+  pinMode(RELAY_PIN, OUTPUT);
+  digitalWrite(RELAY_PIN, LOW);
 
   // wait until the load cell is ready and calibrate
   if (loadCell.wait_ready_timeout(2000)) {
@@ -139,21 +154,34 @@ void setup() {
 }
 
 void loop() {
+  // check if the machine is getting turned off, if so tell the jetson to shut down
+  CheckKill();
+  // turn off the state machine if the arduino is turning off
+  if (shuttingDown) {
+    return;
+  }
   switch (currentState){
     case HOMING:
       if(CheckLimit()) {
-        currentState = IDLE;
+        currentState = STARTUP;
         StopStepper();
         ResetColors();
+        // Serial.println("idle");
         
       }
       else {
         RaiseStepper();
       }
       break;
-    
+    case STARTUP:
+      if(CheckStartup()){
+        currentState = IDLE;
+      }
+      break;
+
     case IDLE:
       if(CheckButton()) {
+        Serial.println("doing the other thing");
         currentState = LOWER;
         buttonTriggered = false;
       }
@@ -168,6 +196,7 @@ void loop() {
       }
       else {
         LowerStepper();
+        
       }
       break;
 
@@ -226,6 +255,24 @@ bool CheckLimit() {
   highSince = 0;
   return false;
 }
+bool CheckStartup() {
+  if (millis() - lastReadyRequest >= 1000) {
+    Serial.println("ISREADY");
+    lastReadyRequest = millis();
+  }
+
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command == "READY") {
+      return true;
+    }
+  
+  }
+  return false;
+}
+
 bool CheckButton() {
   return buttonTriggered;
 }
@@ -233,6 +280,7 @@ bool CheckLoad() {
   if(loadCell.is_ready()){
     reading = loadCell.get_value(1);
   }
+  // Serial.println(reading);
   return reading > FORCE_THRESHOLD;
 }
 bool CheckVision() {
@@ -303,6 +351,7 @@ void StopBrushed() {
 }
 
 void RotateBrushed() {
+  // Serial.println("rotating");
   digitalWrite(BRUSHED_DIR_PIN, HIGH);
   analogWrite(BRUSHED_PWM_PIN, MOTOR_SPEED);
 }
@@ -317,9 +366,24 @@ void SetColor() {
   digitalWrite(color_pin, HIGH);
 }
 
-void StopAll() {
-  StopStepper();
-  StopBrushed();
+void CheckKill(){
+  if(digitalRead(KILL_SWITCH) == HIGH && !shuttingDown) {
+    if (killHighSince == 0) {
+      killHighSince = millis();
+    }
+
+    if (millis() - killHighSince >= 500) {
+      Serial.println("SHUTDOWN");
+      shuttingDown = true;
+      
+    }
+    return;
+
+
+  }
+  
+  killHighSince = 0;
+  return;
 }
 
 void ResetButton() {

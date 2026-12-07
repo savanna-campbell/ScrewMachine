@@ -95,7 +95,7 @@ cables:
     gauge: 28 AWG 
     length: 0.075
     colors: [RD, BK, GN, YE, VT, BN, WH, OG, GY, GN,
-            YE, VT, BN, WH]
+            YE, VT, GN, OG]
 
   # stepper motor to driver
   StepperToDriver:

@@ -164,16 +164,16 @@
 <polygon fill="#8000ff" stroke="transparent" points="1050,-961 1050,-963 1332,-963 1332,-961 1050,-961"/>
 <polygon fill="#000000" stroke="transparent" points="1050,-959 1050,-961 1332,-961 1332,-959 1050,-959"/>
 <text text-anchor="start" x="1052" y="-945.8" font-family="arial" font-size="14.00">Arduino:13:D19</text>
-<text text-anchor="start" x="1152.5" y="-945.8" font-family="arial" font-size="14.00"> &#160;&#160;&#160;&#160;BN &#160;&#160;&#160;</text>
+<text text-anchor="start" x="1151.5" y="-945.8" font-family="arial" font-size="14.00"> &#160;&#160;&#160;&#160;GN &#160;&#160;&#160;</text>
 <text text-anchor="start" x="1212" y="-945.8" font-family="arial" font-size="14.00">Breadboard:13:D19</text>
 <polygon fill="#000000" stroke="transparent" points="1050,-938 1050,-940 1332,-940 1332,-938 1050,-938"/>
-<polygon fill="#895956" stroke="transparent" points="1050,-936 1050,-938 1332,-938 1332,-936 1050,-936"/>
+<polygon fill="#00ff00" stroke="transparent" points="1050,-936 1050,-938 1332,-938 1332,-936 1050,-936"/>
 <polygon fill="#000000" stroke="transparent" points="1050,-934 1050,-936 1332,-936 1332,-934 1050,-934"/>
 <text text-anchor="start" x="1052" y="-920.8" font-family="arial" font-size="14.00">Arduino:14:D20</text>
-<text text-anchor="start" x="1150" y="-920.8" font-family="arial" font-size="14.00"> &#160;&#160;&#160;&#160;WH &#160;&#160;&#160;</text>
+<text text-anchor="start" x="1150.5" y="-920.8" font-family="arial" font-size="14.00"> &#160;&#160;&#160;&#160;OG &#160;&#160;&#160;</text>
 <text text-anchor="start" x="1212" y="-920.8" font-family="arial" font-size="14.00">Breadboard:14:D20</text>
 <polygon fill="#000000" stroke="transparent" points="1050,-913 1050,-915 1332,-915 1332,-913 1050,-913"/>
-<polygon fill="#ffffff" stroke="transparent" points="1050,-911 1050,-913 1332,-913 1332,-911 1050,-911"/>
+<polygon fill="#ff8000" stroke="transparent" points="1050,-911 1050,-913 1332,-913 1332,-911 1050,-911"/>
 <polygon fill="#000000" stroke="transparent" points="1050,-909 1050,-911 1332,-911 1332,-909 1050,-909"/>
 <text text-anchor="start" x="1097" y="-895.8" font-family="arial" font-size="14.00"> </text>
 </g>
@@ -265,14 +265,14 @@
 <g id="edge25" class="edge">
 <title>Arduino:e&#45;&#45;ArduinoToBreadboard:w</title>
 <path fill="none" stroke="#000000" stroke-width="2" d="M829,-942C926.27,-942.08 950.62,-935.08 1049,-935"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M829,-944C926.83,-944 951.17,-937 1049,-937"/>
+<path fill="none" stroke="#00ff00" stroke-width="2" d="M829,-944C926.83,-944 951.17,-937 1049,-937"/>
 <path fill="none" stroke="#000000" stroke-width="2" d="M829,-946C927.38,-945.92 951.73,-938.92 1049,-939"/>
 </g>
 <!-- Arduino&#45;&#45;ArduinoToBreadboard -->
 <g id="edge27" class="edge">
 <title>Arduino:e&#45;&#45;ArduinoToBreadboard:w</title>
 <path fill="none" stroke="#000000" stroke-width="2" d="M829,-919C926.16,-919.12 950.45,-910.12 1049,-910"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M829,-921C926.86,-921 951.14,-912 1049,-912"/>
+<path fill="none" stroke="#ff8000" stroke-width="2" d="M829,-921C926.86,-921 951.14,-912 1049,-912"/>
 <path fill="none" stroke="#000000" stroke-width="2" d="M829,-923C927.55,-922.88 951.84,-913.88 1049,-914"/>
 </g>
 <!-- JetsonToArduino -->
@@ -1614,14 +1614,14 @@
 <g id="edge26" class="edge">
 <title>ArduinoToBreadboard:e&#45;&#45;Breadboard:w</title>
 <path fill="none" stroke="#000000" stroke-width="2" d="M1333,-935C1419.57,-935.69 1439.45,-958.69 1523,-958"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M1333,-937C1418.06,-937 1437.94,-960 1523,-960"/>
+<path fill="none" stroke="#00ff00" stroke-width="2" d="M1333,-937C1418.06,-937 1437.94,-960 1523,-960"/>
 <path fill="none" stroke="#000000" stroke-width="2" d="M1333,-939C1416.55,-938.31 1436.43,-961.31 1523,-962"/>
 </g>
 <!-- ArduinoToBreadboard&#45;&#45;Breadboard -->
 <g id="edge28" class="edge">
 <title>ArduinoToBreadboard:e&#45;&#45;Breadboard:w</title>
 <path fill="none" stroke="#000000" stroke-width="2" d="M1333,-910C1419.74,-910.76 1439.4,-935.76 1523,-935"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M1333,-912C1418.17,-912 1437.83,-937 1523,-937"/>
+<path fill="none" stroke="#ff8000" stroke-width="2" d="M1333,-912C1418.17,-912 1437.83,-937 1523,-937"/>
 <path fill="none" stroke="#000000" stroke-width="2" d="M1333,-914C1416.6,-913.24 1436.26,-938.24 1523,-939"/>
 </g>
 <!-- StepperToDriver&#45;&#45;StepperDriver -->

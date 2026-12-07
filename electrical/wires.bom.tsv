@@ -19,12 +19,12 @@ Id	Description	Qty	Unit	Designators
 18	Wire, 22 AWG, WH	1	m	BrushedToBreadboard, StrainToAmplifier
 19	Wire, 22 AWG, YE	0.5	m	BrushedToBreadboard
 20	Wire, 28 AWG, BK	0.95	m	ArduinoToBreadboard, BrushedDriverToBreadboard, StepperDriverToBreadboard, StepperToDriver
-21	Wire, 28 AWG, BN	0.225	m	AmplifierToBreadboard, ArduinoToBreadboard
+21	Wire, 28 AWG, BN	0.15	m	AmplifierToBreadboard, ArduinoToBreadboard
 22	Wire, 28 AWG, BU	0.575	m	StepperDriverToBreadboard, StepperToDriver
-23	Wire, 28 AWG, GN	0.8	m	AmplifierToBreadboard, ArduinoToBreadboard, StepperDriverToBreadboard, StepperToDriver
+23	Wire, 28 AWG, GN	0.875	m	AmplifierToBreadboard, ArduinoToBreadboard, StepperDriverToBreadboard, StepperToDriver
 24	Wire, 28 AWG, GY	0.075	m	ArduinoToBreadboard
-25	Wire, 28 AWG, OG	0.15	m	AmplifierToBreadboard, ArduinoToBreadboard
+25	Wire, 28 AWG, OG	0.225	m	AmplifierToBreadboard, ArduinoToBreadboard
 26	Wire, 28 AWG, RD	0.95	m	AmplifierToBreadboard, ArduinoToBreadboard, StepperDriverToBreadboard, StepperToDriver
 27	Wire, 28 AWG, VT	0.15	m	ArduinoToBreadboard
-28	Wire, 28 AWG, WH	0.45	m	ArduinoToBreadboard, BrushedDriverToBreadboard
+28	Wire, 28 AWG, WH	0.375	m	ArduinoToBreadboard, BrushedDriverToBreadboard
 29	Wire, 28 AWG, YE	0.45	m	ArduinoToBreadboard, BrushedDriverToBreadboard

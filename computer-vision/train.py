@@ -22,7 +22,7 @@ model = Patchcore(
 # compile data
 datamodule = Folder(
     name="screws",
-    root="../data",
+    root="data",
     normal_dir="train",
     test_split_mode=TestSplitMode.SYNTHETIC,
     train_batch_size = 8,
